@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="dashboard-v2.css?v=2">
+<link rel="stylesheet" href="dashboard-v2.css?v=3">
 </head>
 <body>
 <div class="app-shell">
@@ -155,11 +155,6 @@ document.addEventListener('click', function(event) {
   event.preventDefault();
   window.natunaNavigate(pageName);
 }, true);
-var menuFallback = document.getElementById('menuBtn');
-if (menuFallback) menuFallback.addEventListener('click', function() {
-  var sidebar = document.getElementById('sidebar');
-  if (sidebar) sidebar.classList.toggle('open');
-});
 window.natunaMapFallback = function() {
   ['map','marineMap','aviationMap'].forEach(function(id) {
     var node = document.getElementById(id);
@@ -169,5 +164,6 @@ window.natunaMapFallback = function() {
   });
 };
 </script>
-\n<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" onerror="window.natunaMapFallback && window.natunaMapFallback()"></script><script src="app.js?v=5"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" onerror="window.natunaMapFallback && window.natunaMapFallback()"></script><script src="app.js?v=6"></script>
 </body></html>
