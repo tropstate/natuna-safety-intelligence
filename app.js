@@ -5,6 +5,7 @@
   const pages = [...document.querySelectorAll('.page')];
   const navButtons = [...document.querySelectorAll('.nav-link[data-page]')];
   const maps = Object.create(null);
+  window.natunaMaps = maps;
 
   function showPage(pageName) {
     const target = document.getElementById('page-' + pageName);
@@ -107,7 +108,8 @@
       maps.maritime = createMap('marineMap');
       maps.aviation = createMap('aviationMap');
     } else {
-      console.error('Leaflet did not load. Map rendering is unavailable, but dashboard navigation remains active.');
+      console.error('Leaflet did not load. Showing OpenStreetMap iframe fallback.');
+      if (window.natunaMapFallback) window.natunaMapFallback();
     }
   } catch (error) {
     console.error('Map initialization failed:', error);
