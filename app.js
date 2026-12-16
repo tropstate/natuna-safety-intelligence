@@ -40,7 +40,7 @@ document.querySelectorAll('.nav-link').forEach(button => button.addEventListener
   document.getElementById('sidebar')?.classList.remove('open');
   setTimeout(() => Object.values(maps).forEach(item => item?.map.invalidateSize()), 80);
 }));
-document.getElementById('menuBtn')?.addEventListener('click', () => document.getElementById('sidebar')?.classList.toggle('open'));
+document.querySelectorAll('.primary-action[data-page], .module-card[data-page]').forEach(button => button.addEventListener('click', () => {\n  document.querySelector('.nav-link[data-page=\"' + button.dataset.page + '\"]').click();\n  window.scrollTo({ top: 0, behavior: 'smooth' });\n}));\ndocument.getElementById('menuBtn')?.addEventListener('click', () => document.getElementById('sidebar')?.classList.toggle('open'));
 document.getElementById('zoomDomain')?.addEventListener('click', () => {
   if (maps.overview) maps.overview.map.fitBounds(maps.overview.domain.getBounds(), {padding:[18,18]});
 });
