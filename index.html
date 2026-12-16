@@ -7,8 +7,8 @@
 <title>Natuna | Ocean & Atmosphere Intelligence</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="dashboard-v2.css?v=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="dashboard-v2.css?v=2">
 </head>
 <body>
 <div class="app-shell">
@@ -121,5 +121,53 @@
 </div>
 </main>
 </div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="app.js?v=4"></script>
+
+<script>
+/* Standalone fail-safe navigation: works even when the external app bundle fails. */
+window.natunaNavigate = function(pageName) {
+  var page = document.getElementById('page-' + pageName);
+  if (!page) return;
+  document.querySelectorAll('.page').forEach(function(section) {
+    section.classList.toggle('active', section === page);
+  });
+  document.querySelectorAll('.nav-link[data-page]').forEach(function(button) {
+    var active = button.getAttribute('data-page') === pageName;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-current', active ? 'page' : 'false');
+  });
+  var crumb = document.getElementById('crumb');
+  if (crumb) crumb.textContent = pageName.replace(/-/g, ' ').toUpperCase();
+  var sidebar = document.getElementById('sidebar');
+  if (sidebar) sidebar.classList.remove('open');
+  window.scrollTo(0, 0);
+  window.setTimeout(function() {
+    if (window.natunaMaps) Object.keys(window.natunaMaps).forEach(function(key) {
+      var entry = window.natunaMaps[key];
+      if (entry && entry.map && entry.map.invalidateSize) entry.map.invalidateSize();
+    });
+  }, 150);
+};
+document.addEventListener('click', function(event) {
+  var trigger = event.target.closest('[data-page]');
+  if (!trigger) return;
+  var pageName = trigger.getAttribute('data-page');
+  if (!pageName) return;
+  event.preventDefault();
+  window.natunaNavigate(pageName);
+}, true);
+var menuFallback = document.getElementById('menuBtn');
+if (menuFallback) menuFallback.addEventListener('click', function() {
+  var sidebar = document.getElementById('sidebar');
+  if (sidebar) sidebar.classList.toggle('open');
+});
+window.natunaMapFallback = function() {
+  ['map','marineMap','aviationMap'].forEach(function(id) {
+    var node = document.getElementById(id);
+    if (!node || node.querySelector('iframe')) return;
+    var box = id === 'map' ? '107.5%2C3%2C109%2C4.5' : '106.5%2C2%2C110%2C5';
+    node.innerHTML = '<iframe title="OpenStreetMap Natuna" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="width:100%;height:100%;min-height:320px;border:0;display:block" src="https://www.openstreetmap.org/export/embed.html?bbox=' + box + '&layer=mapnik&marker=3.75%2C108.25"></iframe>';
+  });
+};
+</script>
+\n<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" onerror="window.natunaMapFallback && window.natunaMapFallback()"></script><script src="app.js?v=5"></script>
 </body></html>
