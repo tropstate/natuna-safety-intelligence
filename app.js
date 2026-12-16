@@ -1,17 +1,29 @@
 const domainBounds = [[3, 107.5], [4.5, 109]];
-const mapStyle = { color: '#48d5c4', weight: 2, fillColor: '#48d5c4', fillOpacity: 0.08 };
-const baseLayer = () => L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-  attribution: '&copy; OpenStreetMap contributors &copy; CARTO', maxZoom: 19
+const mapStyle = { color: '#087f78', weight: 2, fillColor: '#48d5c4', fillOpacity: 0.12 };
+
+// OpenStreetMap standard tiles do not require a CARTO API key.
+// Keep the required OpenStreetMap attribution visible on every map.
+const baseLayer = () => L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>',
+  maxZoom: 19,
+  subdomains: 'abc'
 });
+
 const maps = {};
 function makeMap(id) {
   const el = document.getElementById(id);
   if (!el || typeof L === 'undefined') return null;
   const map = L.map(id, { scrollWheelZoom: true, zoomControl: true }).setView([3.75, 108.25], 7);
-  baseLayer().addTo(map);
-  const domain = L.rectangle(domainBounds, mapStyle).bindPopup('<b>Natuna study domain</b><br>3–4.5° N, 107.5–109° E').addTo(map);
-  const center = L.circleMarker([3.75,108.25], {radius:6,color:'#fff',weight:2,fillColor:'#48d5c4',fillOpacity:1})
-    .bindPopup('<b>Study domain center</b><br>3.75° N, 108.25° E').addTo(map);
+  const osm = baseLayer().addTo(map);
+  osm.on('tileerror', () => {
+    console.warn('A basemap tile could not be loaded. Check internet access or the tile provider status.');
+  });
+  const domain = L.rectangle(domainBounds, mapStyle)
+    .bindPopup('<b>Natuna study domain</b><br>3–4.5° N, 107.5–109° E')
+    .addTo(map);
+  const center = L.circleMarker([3.75,108.25], {
+    radius:6, color:'#fff', weight:2, fillColor:'#087f78', fillOpacity:1
+  }).bindPopup('<b>Study domain center</b><br>3.75° N, 108.25° E').addTo(map);
   map.fitBounds(domain.getBounds(), { padding: [18,18] });
   return { map, domain, center };
 }
