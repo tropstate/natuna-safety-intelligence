@@ -132,7 +132,7 @@ button,select{font:inherit}button{color:inherit}
 .control-ribbon label{min-width:190px;color:#7897a6;font-size:7px;letter-spacing:1.3px;font-weight:700}.control-ribbon select{display:block;width:100%;margin-top:6px;padding:9px 10px;border:1px solid #2a5061;border-radius:7px;background:#0a2130;color:#e2eff2;font-size:10px}
 .control-hint{max-width:220px;margin-left:auto;color:#7897a6;font-size:8px;line-height:1.5}
 .secondary-map{height:390px;background:#102735}
-.analysis-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:16px 0}
+.analysis-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:16px 0}.tide-grid{grid-template-columns:minmax(0,1fr)}
 .analysis-panel,.content-panel{padding:17px;border:1px solid rgba(105,163,178,.17);border-radius:11px;background:linear-gradient(145deg,#102839,#0c202e);box-shadow:0 9px 25px rgba(0,0,0,.1)}
 .analysis-panel-head,.content-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
 .analysis-panel-head span,.content-panel-heading span{color:var(--teal);font-size:7px;letter-spacing:1.4px;font-weight:700}
